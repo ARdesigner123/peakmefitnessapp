@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Barlow } from "next/font/google";
 import "./globals.css";
+import { themeBootScript } from "@/lib/theme";
 
 const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"], style: ["normal", "italic"], variable: "--font-barlow" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090c",
+  themeColor: "#f2f3f7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -21,7 +22,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${anton.variable}`}>
+    <html lang="en" className={`${barlow.variable} ${anton.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

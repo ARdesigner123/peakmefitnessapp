@@ -4,13 +4,17 @@ A cute, mobile-first fitness app built with **Next.js** and a **Neon Postgres** 
 
 ## Features
 
-- **Onboarding**: asks for your name, creates your account, then gives a 7-step tour of the app (you can replay it from Profile).
+- **Onboarding**: asks for your name, creates your account, then gives an animated 9-step tour of the app (you can replay it from Settings).
 - **Profile**: a cute default buddy avatar, or upload your own photo. Enter height, weight, age and activity level to get your **BMI** (with a colour scale), resting calories (BMR) and daily calorie needs.
 - **Track**: calories eaten (by meal, with quick-add foods), calories burned (from workouts and runs), **water intake** with a daily goal, and a daily **supplement** checklist (protein powder, creatine, vitamins and more).
 - **Train**: log Bench Press, Push Ups, Shoulder Press, Lat Pulldowns, Chest Press, Squats, Deadlifts, cardio and more, with sets, reps, weight and time. Calories are estimated with MET values. Also shows personal bests and a 14-day chart.
 - **Run**: a Strava-style GPS tracker. Shows a live map (OpenStreetMap) with your route and location, plus distance, time, pace and calories. Supports pause and resume. Saved runs show a route thumbnail.
 - **Plan**: a monthly calendar for scheduling gym, run or class sessions by day and time, optionally shared with a group.
 - **Groups**: create a group (for example "Anytime Fitness Bedok") and share the invite code. Members see who is training when ("Bibi · Gym session · 6:00 PM"). **Admins** also get a stats dashboard with each member's 30-day workouts, km run, calories, favourite exercises, last active date and a recent-activity feed. Admins can promote or remove members.
+- **Quests, badges and points**: daily and weekly quests (hit your water goal, log a workout, run 5 km a week and more) plus 16 achievement badges. Finishing one lets you claim points and XP, and XP raises your level.
+- **Character shop**: spend points to unlock new buddy characters (Iron Pump, Volt Rush, Frosty, Shadow Ninja, Lava Beast) and use one as your avatar.
+- **PeakMe Premium ($3/month)**: 2× points on every quest and badge, two Premium-only characters, a gold crown on your avatar, 4-week progress insights, and unlimited groups (free accounts can create 2).
+- **Settings**: a dark mode switch (light mode is the default), a reduce-animations switch, tutorial replay, and account deletion.
 
 ## Tech
 
@@ -36,6 +40,8 @@ The database schema is in `db/schema.sql`. `npm run build` runs `scripts/migrate
    - `DATABASE_URL`: your Neon connection string
    - `AUTH_SECRET`: the random string from step 2
    
+   - Optional, for real payments: `STRIPE_SECRET_KEY` (from the Stripe dashboard) and `STRIPE_PRICE_ID` (a $3/month recurring price; leave it out and the app creates the price inline). Without a Stripe key, the Premium button starts a free 30-day **demo** membership so you can try every feature.
+
    Alternatively, add Neon from the Vercel **Storage / Marketplace** tab. It sets `DATABASE_URL` for you, but you still need to add `AUTH_SECRET`.
 5. **Deploy.** The build creates the tables in Neon, and the app goes live at `https://your-project.vercel.app`.
 

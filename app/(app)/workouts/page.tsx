@@ -98,7 +98,7 @@ export default function WorkoutsPage() {
       </div>
 
       <div className="card mt-4">
-        <p className="text-xs font-bold uppercase text-white/50">🔥 Calories burned · last 14 days</p>
+        <p className="text-xs font-bold uppercase text-fg/50">🔥 Calories burned · last 14 days</p>
         <div className="mt-3 flex h-28 items-end gap-1">
           {chart.map((c) => (
             <div key={c.day} className="group relative flex h-full flex-1 flex-col items-center justify-end">
@@ -110,7 +110,7 @@ export default function WorkoutsPage() {
             </div>
           ))}
         </div>
-        <div className="mt-1 flex justify-between text-[10px] font-bold text-white/40">
+        <div className="mt-1 flex justify-between text-[10px] font-bold text-fg/40">
           <span>{prettyDay(chart[0].day, { day: "numeric", month: "short" })}</span>
           <span>Today</span>
         </div>
@@ -130,7 +130,7 @@ export default function WorkoutsPage() {
           <h2 className="section-title">🏆 Personal bests</h2>
           <div className="grid grid-cols-2 gap-2">
             {data.bests.slice(0, 6).map((b) => (
-              <div key={b.exercise} className="rounded-2xl bg-coal-700 p-3 text-white">
+              <div key={b.exercise} className="rounded-2xl border border-fg/10 bg-coal-700 p-3 text-fg">
                 <p className="truncate text-xs font-bold opacity-60">{b.exercise}</p>
                 <p className="text-lg font-display font-normal tracking-wide">
                   {b.best_weight ? `${b.best_weight} kg` : b.best_reps ? `${b.best_reps} reps` : `${b.times}x`}
@@ -152,11 +152,11 @@ export default function WorkoutsPage() {
               <span className="font-bold text-peak-400">{items.reduce((a, w) => a + w.calories, 0)} kcal</span>
             </div>
             {items.map((w) => (
-              <div key={w.id} className="flex items-center gap-3 border-t border-white/5 py-2">
+              <div key={w.id} className="flex items-center gap-3 border-t border-fg/5 py-2">
                 <span className="text-2xl">{findExercise(w.exercise)?.emoji ?? "💪"}</span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{w.exercise}</p>
-                  <p className="text-xs text-white/60">
+                  <p className="text-xs text-fg/60">
                     {[
                       w.sets && w.reps ? `${w.sets} × ${w.reps}` : null,
                       w.weight_kg ? `${w.weight_kg} kg` : null,
@@ -165,7 +165,7 @@ export default function WorkoutsPage() {
                     ].filter(Boolean).join(" · ")}
                   </p>
                 </div>
-                <button aria-label="Delete workout" className="text-white/30 hover:text-red-500" onClick={() => remove(w.id)}><TrashIcon /></button>
+                <button aria-label="Delete workout" className="text-fg/30 hover:text-red-500" onClick={() => remove(w.id)}><TrashIcon /></button>
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ export default function WorkoutsPage() {
                 type="button"
                 key={e.name}
                 onClick={() => setForm({ ...form, exercise: e.name, duration_min: ["Cardio", "Flexibility"].includes(e.category) ? form.duration_min || "30" : form.duration_min })}
-                className={`rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition ${form.exercise === e.name ? "border-peak-500 bg-peak-500/10" : "border-white/10"}`}
+                className={`rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition ${form.exercise === e.name ? "border-peak-500 bg-peak-500/10" : "border-fg/10"}`}
               >
                 {e.emoji} {e.name}
               </button>
@@ -193,7 +193,7 @@ export default function WorkoutsPage() {
             <button
               type="button"
               onClick={() => setForm({ ...form, exercise: "__custom" })}
-              className={`rounded-2xl border-2 border-dashed px-3 py-2 text-left text-sm font-bold ${form.exercise === "__custom" ? "border-peak-500 bg-peak-500/10" : "border-white/15"}`}
+              className={`rounded-2xl border-2 border-dashed px-3 py-2 text-left text-sm font-bold ${form.exercise === "__custom" ? "border-peak-500 bg-peak-500/10" : "border-fg/15"}`}
             >
               ✏️ Other...
             </button>

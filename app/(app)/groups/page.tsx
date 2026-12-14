@@ -40,7 +40,7 @@ export default function GroupsPage() {
   return (
     <div className="pb-4">
       <h1 className="font-heavy text-3xl">Groups</h1>
-      <p className="mt-1 text-sm text-white/60">Train together with your gym, club or friends. Share when you&apos;re working out and keep each other on track.</p>
+      <p className="mt-1 text-sm text-fg/60">Train together with your gym, club or friends. Share when you&apos;re working out and keep each other on track.</p>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-peak-500 to-peak-700 p-4 text-left text-white shadow-lg shadow-peak-700/30" onClick={() => { setMode("create"); setError(""); }}>
@@ -48,7 +48,7 @@ export default function GroupsPage() {
           <p className="mt-2 font-heavy text-xl leading-none">Create a crew</p>
           <p className="text-xs opacity-80">You&apos;ll be the admin</p>
         </button>
-        <button className="relative overflow-hidden rounded-3xl border border-volt/30 bg-coal-800 p-4 text-left text-white shadow-lg" onClick={() => { setMode("join"); setError(""); }}>
+        <button className="relative overflow-hidden rounded-3xl border border-volt/30 bg-coal-800 p-4 text-left text-fg shadow-lg" onClick={() => { setMode("join"); setError(""); }}>
           <p className="text-2xl">🔑</p>
           <p className="mt-2 font-heavy text-xl leading-none">Join with code</p>
           <p className="text-xs text-volt">Got an invite?</p>
@@ -65,7 +65,7 @@ export default function GroupsPage() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate font-extrabold">{g.name}</p>
-              <p className="text-xs text-white/60">
+              <p className="text-xs text-fg/60">
                 {g.member_count} member{g.member_count === 1 ? "" : "s"} · {g.role === "admin" ? "⭐ Admin" : "Member"}
               </p>
             </div>
@@ -81,7 +81,7 @@ export default function GroupsPage() {
             <>
               <input className="input" required placeholder="Group name (e.g. Anytime Fitness Bedok)" value={name} onChange={(e) => setName(e.target.value)} />
               <textarea className="input" rows={2} placeholder="Description (optional)" value={desc} onChange={(e) => setDesc(e.target.value)} />
-              <p className="text-xs text-white/50">You&apos;ll get an invite code to share. As admin you can see members&apos; activity stats and planned sessions.</p>
+              <p className="text-xs text-fg/50">You&apos;ll get an invite code to share. As admin you can see members&apos; activity stats and planned sessions.</p>
             </>
           ) : (
             <>

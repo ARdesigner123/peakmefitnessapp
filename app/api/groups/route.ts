@@ -1,6 +1,9 @@
 import { randomBytes } from "node:crypto";
 import { sql } from "@/lib/db";
 import { body, handler, HttpError, requireUserId, str } from "@/lib/auth";
+import { isPremium } from "@/lib/premium";
+
+const FREE_GROUP_LIMIT = 2;
 
 function inviteCode() {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no look-alike characters
@@ -26,6 +29,11 @@ export const POST = handler(async (req: Request) => {
   const name = str(b.name, 80);
   if (!name) throw new HttpError(400, "Give your group a name.");
   const description = str(b.description, 300);
+
+  const [u] = await sql`SELECT premium_until, (SELECT COUNT(*)::int FROM groups WHERE owner_id = ${uid}) AS owned FROM users WHERE id = ${uid}`;
+  if (!isPremium(u) && u.owned >= FREE_GROUP_LIMIT) {
+    throw new HttpError(403, `Free members can create up to ${FREE_GROUP_LIMIT} groups. Go Premium for unlimited groups.`);
+  }
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = inviteCode();

@@ -115,3 +115,31 @@ CREATE TABLE IF NOT EXISTS schedules (
 );
 CREATE INDEX IF NOT EXISTS schedules_user_day ON schedules(user_id, day);
 CREATE INDEX IF NOT EXISTS schedules_group_day ON schedules(group_id, day);
+
+-- v2: settings, premium membership and rewards
+ALTER TABLE users ADD COLUMN IF NOT EXISTS theme TEXT DEFAULT 'light';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS points INTEGER DEFAULT 0;   -- spendable points
+ALTER TABLE users ADD COLUMN IF NOT EXISTS xp INTEGER DEFAULT 0;       -- lifetime points (drives level)
+ALTER TABLE users ADD COLUMN IF NOT EXISTS character_id TEXT DEFAULT 'classic';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_until TIMESTAMPTZ;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS premium_source TEXT;       -- 'stripe' | 'demo'
+ALTER TABLE users ADD COLUMN IF NOT EXISTS stripe_customer_id TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS stripe_subscription_id TEXT;
+
+CREATE TABLE IF NOT EXISTS reward_claims (
+  id         SERIAL PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL,          -- 'quest' | 'achievement'
+  reward_id  TEXT NOT NULL,
+  period_key TEXT NOT NULL,          -- day / week start for quests, 'once' for achievements
+  points     INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (user_id, kind, reward_id, period_key)
+);
+
+CREATE TABLE IF NOT EXISTS user_characters (
+  user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  character_id TEXT NOT NULL,
+  unlocked_at  TIMESTAMPTZ DEFAULT NOW(),
+  PRIMARY KEY (user_id, character_id)
+);

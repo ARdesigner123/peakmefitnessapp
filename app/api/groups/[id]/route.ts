@@ -19,12 +19,12 @@ export const GET = handler(async (_req: Request, ctx: Ctx) => {
 
   const [[group], members, sessions] = await Promise.all([
     sql`SELECT id, name, description, invite_code, owner_id FROM groups WHERE id = ${gid}`,
-    sql`SELECT u.id, u.name, u.avatar, m.role, m.joined_at
+    sql`SELECT u.id, u.name, u.avatar, u.character_id, (u.premium_until > NOW()) AS premium, m.role, m.joined_at
           FROM group_members m JOIN users u ON u.id = m.user_id
          WHERE m.group_id = ${gid} ORDER BY (m.role = 'admin') DESC, u.name`,
     // Sessions members shared with this group (e.g. "Bibi - Gym - Tue 6:00 PM")
     sql`SELECT s.id, s.title, s.activity, s.location, s.day::text AS day, s.start_time, s.duration_min, s.done,
-               u.id AS user_id, u.name AS user_name, u.avatar AS user_avatar
+               u.id AS user_id, u.name AS user_name, u.avatar AS user_avatar, u.character_id AS user_character
           FROM schedules s JOIN users u ON u.id = s.user_id
           JOIN group_members m ON m.group_id = s.group_id AND m.user_id = s.user_id
          WHERE s.group_id = ${gid} AND s.day >= CURRENT_DATE - 1

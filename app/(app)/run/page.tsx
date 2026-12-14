@@ -197,21 +197,21 @@ export default function RunPage() {
       <div className="relative -mx-5 h-[46dvh] overflow-hidden bg-emerald-500/10">
         <RunMap path={path} position={position} follow={status !== "done"} />
         <div className="pointer-events-none absolute left-3 top-3 z-[400] flex gap-2">
-          <span className="rounded-full bg-coal-900/90 text-white px-3 py-1 text-xs font-bold shadow">
+          <span className="rounded-full bg-coal-900/90 text-fg px-3 py-1 text-xs font-bold shadow">
             {status === "running" ? "🔴 Recording" : status === "paused" ? "⏸ Paused" : status === "done" ? "✅ Finished" : "🛰️ GPS ready"}
           </span>
           {accuracy !== null && (
-            <span className={`rounded-full px-3 py-1 text-xs font-bold shadow ${accuracy <= MAX_ACCURACY_M ? "bg-coal-900/90 text-white" : "bg-amber-300"}`}>
+            <span className={`rounded-full px-3 py-1 text-xs font-bold shadow ${accuracy <= MAX_ACCURACY_M ? "bg-coal-900/90 text-fg" : "bg-amber-300"}`}>
               ±{Math.round(accuracy)} m
             </span>
           )}
         </div>
       </div>
 
-      <div className="relative z-10 -mt-8 rounded-[2rem] bg-coal-700 p-5 text-white shadow-2xl">
+      <div className="relative z-10 -mt-8 rounded-[2rem] border border-fg/10 bg-coal-800 p-5 text-fg shadow-2xl">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-white/50">Distance</p>
-          <p className="text-6xl font-display font-normal tracking-wide tabular-nums">{(distance / 1000).toFixed(2)}<span className="text-xl text-white/50"> km</span></p>
+          <p className="text-xs font-bold uppercase tracking-widest text-fg/50">Distance</p>
+          <p className="text-6xl font-display font-normal tracking-wide tabular-nums">{(distance / 1000).toFixed(2)}<span className="text-xl text-fg/50"> km</span></p>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           <Metric label="Time" value={formatDuration(elapsedSec)} />
@@ -239,21 +239,21 @@ export default function RunPage() {
           )}
           {status === "done" && (
             <>
-              <button className="btn flex-1 bg-white/10 py-4 text-white" onClick={discard}>Discard</button>
+              <button className="btn flex-1 bg-fg/10 py-4 text-fg" onClick={discard}>Discard</button>
               <button className="btn-primary flex-[2] py-4" onClick={save} disabled={saving}>{saving ? "Saving..." : "💾 Save run"}</button>
             </>
           )}
         </div>
         {gpsError && <p className="mt-3 text-center text-sm font-semibold text-amber-300">{gpsError}</p>}
         <ErrorNote error={error} />
-        {active && status !== "done" && <p className="mt-3 text-center text-xs text-white/40">Keep this screen open for the most accurate tracking.</p>}
+        {active && status !== "done" && <p className="mt-3 text-center text-xs text-fg/40">Keep this screen open for the most accurate tracking.</p>}
       </div>
 
       {history && history.totals.count > 0 && (
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{(history.totals.distance_m / 1000).toFixed(1)}</p><p className="text-[10px] font-bold uppercase text-white/50">total km</p></div>
-          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{history.totals.count}</p><p className="text-[10px] font-bold uppercase text-white/50">runs</p></div>
-          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{history.totals.calories}</p><p className="text-[10px] font-bold uppercase text-white/50">kcal</p></div>
+          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{(history.totals.distance_m / 1000).toFixed(1)}</p><p className="text-[10px] font-bold uppercase text-fg/50">total km</p></div>
+          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{history.totals.count}</p><p className="text-[10px] font-bold uppercase text-fg/50">runs</p></div>
+          <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{history.totals.calories}</p><p className="text-[10px] font-bold uppercase text-fg/50">kcal</p></div>
         </div>
       )}
 
@@ -265,13 +265,13 @@ export default function RunPage() {
             <RouteThumb path={r.path} />
             <div className="min-w-0 flex-1">
               <p className="font-extrabold">{(r.distance_m / 1000).toFixed(2)} km</p>
-              <p className="text-xs text-white/60">
+              <p className="text-xs text-fg/60">
                 {r.day && prettyDay(r.day)} · {formatDuration(r.duration_sec)} · {formatPace(r.duration_sec, r.distance_m)}/km · {r.calories} kcal
               </p>
             </div>
             <button
               aria-label="Delete run"
-              className="text-white/30 hover:text-red-500"
+              className="text-fg/30 hover:text-red-500"
               onClick={async () => { if (confirm("Delete this run?")) { await api(`/api/runs?id=${r.id}`, { method: "DELETE" }); loadHistory(); } }}
             >
               <TrashIcon />
@@ -285,9 +285,9 @@ export default function RunPage() {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white/5 py-2">
+    <div className="rounded-2xl bg-fg/5 py-2">
       <p className="text-xl font-display font-normal tracking-wide tabular-nums">{value}</p>
-      <p className="text-[10px] font-bold uppercase tracking-wide text-white/50">{label}</p>
+      <p className="text-[10px] font-bold uppercase tracking-wide text-fg/50">{label}</p>
     </div>
   );
 }

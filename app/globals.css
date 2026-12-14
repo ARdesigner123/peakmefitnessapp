@@ -11,11 +11,13 @@
   --color-peak-600: #e83a0c;
   --color-peak-700: #b8260a;
   /* Iron: dark gym surfaces */
-  --color-coal-950: #09090c;
-  --color-coal-900: #101015;
-  --color-coal-800: #17181f;
-  --color-coal-700: #20222b;
-  --color-coal-600: #2b2e3a;
+  /* Surfaces + foreground switch between light and dark mode (see :root / .dark below) */
+  --color-coal-950: var(--surface-0);
+  --color-coal-900: var(--surface-1);
+  --color-coal-800: var(--surface-2);
+  --color-coal-700: var(--surface-3);
+  --color-coal-600: var(--surface-4);
+  --color-fg: var(--fg);
   /* Volt: high-energy accent */
   --color-volt: #d7ff3c;
   --color-sky-400: #38bdf8;
@@ -23,26 +25,53 @@
   --font-display: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
 }
 
-html {
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode (default) */
+:root {
+  --surface-0: #f2f3f7;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #eceef4;
+  --surface-4: #e2e5ed;
+  --fg: #12131a;
+  --texture: rgba(18, 19, 26, 0.025);
+  --glow: rgba(255, 90, 31, 0.12);
+  --card-shadow: 0 10px 30px -18px rgba(18, 19, 26, 0.35);
+  color-scheme: light;
+}
+/* Dark mode */
+.dark {
+  --surface-0: #09090c;
+  --surface-1: #101015;
+  --surface-2: #17181f;
+  --surface-3: #20222b;
+  --surface-4: #2b2e3a;
+  --fg: #ffffff;
+  --texture: rgba(255, 255, 255, 0.018);
+  --glow: rgba(255, 90, 31, 0.16);
+  --card-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
+
 html,
 body {
-  background: var(--color-coal-950);
-  color: #fff;
+  background: var(--surface-0);
+  color: var(--fg);
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 body {
   /* subtle fiery glow + diagonal "gym floor" texture */
   background-image:
-    radial-gradient(60rem 30rem at 110% -10%, rgba(255, 90, 31, 0.16), transparent 60%),
+    radial-gradient(60rem 30rem at 110% -10%, var(--glow), transparent 60%),
     radial-gradient(40rem 25rem at -20% 110%, rgba(215, 255, 60, 0.06), transparent 60%),
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 14px);
+    repeating-linear-gradient(135deg, var(--texture) 0 2px, transparent 2px 14px);
   background-attachment: fixed;
 }
 
 @utility card {
-  @apply rounded-3xl border border-white/[0.06] bg-coal-800 p-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)];
+  @apply rounded-3xl border border-fg/[0.06] bg-coal-800 p-4 shadow-[var(--card-shadow)];
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-bold uppercase tracking-wide transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
@@ -51,19 +80,19 @@ body {
   @apply btn bg-gradient-to-r from-peak-500 to-peak-600 text-white shadow-lg shadow-peak-600/40 hover:brightness-110;
 }
 @utility btn-dark {
-  @apply btn bg-coal-600 text-white hover:bg-coal-700;
+  @apply btn bg-coal-600 text-fg hover:bg-coal-700;
 }
 @utility btn-ghost {
-  @apply btn bg-white/[0.07] text-white hover:bg-white/[0.12];
+  @apply btn bg-fg/[0.07] text-fg hover:bg-fg/[0.12];
 }
 @utility input {
-  @apply w-full rounded-2xl border-2 border-white/10 bg-coal-900 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-peak-500;
+  @apply w-full rounded-2xl border-2 border-fg/10 bg-coal-900 px-4 py-3 text-fg outline-none transition placeholder:text-fg/30 focus:border-peak-500;
 }
 @utility label {
-  @apply mb-1 block text-xs font-bold uppercase tracking-widest text-white/50;
+  @apply mb-1 block text-xs font-bold uppercase tracking-widest text-fg/50;
 }
 @utility chip {
-  @apply rounded-full border-2 border-white/10 px-3 py-1.5 text-sm font-semibold text-white/85 transition hover:border-white/25;
+  @apply rounded-full border-2 border-fg/10 px-3 py-1.5 text-sm font-semibold text-fg/85 transition hover:border-fg/25;
 }
 @utility chip-on {
   @apply border-peak-500 bg-peak-500 text-white;
@@ -86,9 +115,9 @@ body {
 }
 .leaflet-container {
   font-family: inherit;
-  background: #1a1b22;
+  background: var(--surface-3);
 }
-.run-map .leaflet-tile-pane {
+.dark .run-map .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
 }
 .leaflet-control-attribution {
@@ -106,4 +135,96 @@ body {
 @keyframes flex {
   0%, 100% { transform: rotate(0deg) scale(1); }
   50% { transform: rotate(-6deg) scale(1.06); }
+}
+@keyframes spin-y {
+  0%, 70%, 100% { transform: rotateY(0deg); }
+  85% { transform: rotateY(180deg); }
+}
+
+/* ---------- Celebrations & intro animations ---------- */
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(900deg); opacity: 0.9; }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-14deg) scale(1.15); }
+  75% { transform: rotate(14deg) scale(1.15); }
+}
+@keyframes slam-left {
+  0% { transform: translateX(-120%) rotate(-40deg); opacity: 0; }
+  60% { transform: translateX(8%) rotate(6deg); opacity: 1; }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+@keyframes slam-right {
+  0% { transform: translateX(120%) rotate(40deg); opacity: 0; }
+  60% { transform: translateX(-8%) rotate(-6deg); opacity: 1; }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+/* keeps the logo's -6deg slant while punching in */
+@keyframes zoom-punch {
+  0% { transform: scale(2.6) skewX(-6deg); opacity: 0; filter: blur(8px); }
+  55% { transform: scale(0.92) skewX(-6deg); opacity: 1; filter: blur(0); }
+  75% { transform: scale(1.05) skewX(-6deg); }
+  100% { transform: scale(1) skewX(-6deg); }
+}
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(5px, -4px); }
+  60% { transform: translate(-4px, 2px); }
+  80% { transform: translate(3px, -1px); }
+}
+@keyframes rise-in {
+  0% { transform: translateY(28px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes float-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.15); }
+  66% { transform: translate(-25px, 20px) scale(0.9); }
+}
+@keyframes ember {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--drift, 0px), -110vh) scale(0.3); opacity: 0; }
+}
+@keyframes shine {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  60%, 100% { transform: translateX(250%) skewX(-20deg); }
+}
+@keyframes slide-in-right {
+  0% { transform: translateX(60px) scale(0.96); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes slide-in-left {
+  0% { transform: translateX(-60px) scale(0.96); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+@keyframes ring-pulse {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Users can turn effects off in Settings (or via their OS) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

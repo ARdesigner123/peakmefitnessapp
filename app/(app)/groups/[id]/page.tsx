@@ -8,10 +8,10 @@ import { ChevronIcon } from "@/components/Icons";
 import { Empty, ErrorNote } from "@/components/ui";
 import { api, prettyDay, prettyTime, toDay } from "@/lib/client";
 
-type Member = { id: number; name: string; avatar: string | null; role: string };
+type Member = { id: number; name: string; avatar: string | null; character_id: string | null; premium: boolean; role: string };
 type GroupSession = {
   id: number; title: string; activity: string | null; location: string | null; day: string; start_time: string;
-  duration_min: number; done: boolean; user_id: number; user_name: string; user_avatar: string | null;
+  duration_min: number; done: boolean; user_id: number; user_name: string; user_avatar: string | null; user_character: string | null;
 };
 type MemberStats = {
   user_id: number; workouts_7d: number; workouts_30d: number; workout_kcal_30d: number; runs_30d: number;
@@ -54,20 +54,20 @@ export default function GroupPage() {
   if (!data) {
     return error ? (
       <div className="pt-10 text-center"><ErrorNote error={error} /><Link href="/groups" className="btn-ghost mt-4">Back to groups</Link></div>
-    ) : <p className="pt-10 text-center text-white/50">Loading...</p>;
+    ) : <p className="pt-10 text-center text-fg/50">Loading...</p>;
   }
 
   const { group, me, members } = data;
 
   return (
     <div className="pb-4">
-      <Link href="/groups" className="inline-flex items-center text-sm font-bold text-white/50"><ChevronIcon dir="left" className="h-4 w-4" /> Groups</Link>
+      <Link href="/groups" className="inline-flex items-center text-sm font-bold text-fg/50"><ChevronIcon dir="left" className="h-4 w-4" /> Groups</Link>
       <div className="relative mt-2 overflow-hidden rounded-[2rem] bg-gradient-to-br from-peak-600 to-red-900 p-5 text-white shadow-2xl shadow-peak-700/30">
         <div className="stripes pointer-events-none absolute inset-0 opacity-50" />
         <h1 className="relative font-heavy text-3xl">{group.name}</h1>
         {group.description && <p className="relative mt-1 text-sm opacity-90">{group.description}</p>}
         <div className="relative mt-3 flex -space-x-2">
-          {members.slice(0, 8).map((m) => <Avatar key={m.id} src={m.avatar} name={m.name} size={34} />)}
+          {members.slice(0, 8).map((m) => <Avatar key={m.id} src={m.avatar} character={m.character_id} name={m.name} size={34} />)}
           {members.length > 8 && <span className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-black/40 text-xs font-bold ring-2 ring-coal-800">+{members.length - 8}</span>}
         </div>
         {group.invite_code && (
@@ -84,9 +84,9 @@ export default function GroupPage() {
         )}
       </div>
 
-      <div className="mt-4 flex rounded-2xl bg-white/5 p-1">
+      <div className="mt-4 flex rounded-2xl bg-fg/5 p-1">
         {(["schedule", "members", ...(isAdmin ? ["stats"] : [])] as const).map((t) => (
-          <button key={t} onClick={() => setTab(t as typeof tab)} className={`flex-1 rounded-xl py-2 text-sm font-bold capitalize transition ${tab === t ? "bg-peak-500 text-white shadow" : "text-white/50"}`}>
+          <button key={t} onClick={() => setTab(t as typeof tab)} className={`flex-1 rounded-xl py-2 text-sm font-bold capitalize transition ${tab === t ? "bg-peak-500 text-white shadow" : "text-fg/50"}`}>
             {t === "stats" ? "⭐ Admin stats" : t}
           </button>
         ))}
@@ -95,21 +95,21 @@ export default function GroupPage() {
 
       {tab === "schedule" && (
         <div className="mt-4">
-          <p className="mb-3 text-sm text-white/60">Who&apos;s training when. Add a session in <Link href="/schedule" className="font-bold text-peak-400">Plan</Link> and share it with this group.</p>
+          <p className="mb-3 text-sm text-fg/60">Who&apos;s training when. Add a session in <Link href="/schedule" className="font-bold text-peak-400">Plan</Link> and share it with this group.</p>
           {sessionsByDay.length === 0 && <Empty emoji="📅" text="No upcoming shared sessions yet." />}
           <div className="space-y-4">
             {sessionsByDay.map(([day, list]) => (
               <div key={day}>
-                <p className="mb-2 text-sm font-display font-normal tracking-wide text-white/60">{day === toDay() ? "Today" : prettyDay(day, { weekday: "long", day: "numeric", month: "short" })}</p>
+                <p className="mb-2 text-sm font-display font-normal tracking-wide text-fg/60">{day === toDay() ? "Today" : prettyDay(day, { weekday: "long", day: "numeric", month: "short" })}</p>
                 <div className="space-y-2">
                   {list.map((s) => (
                     <div key={s.id} className="card flex items-center gap-3 p-3">
-                      <Avatar src={s.user_avatar} name={s.user_name} size={40} />
+                      <Avatar src={s.user_avatar} character={s.user_character} name={s.user_name} size={40} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm">
                           <b>{s.user_id === me.id ? "You" : s.user_name}</b> · {s.title}
                         </p>
-                        <p className="truncate text-xs text-white/60">
+                        <p className="truncate text-xs text-fg/60">
                           🕒 {prettyTime(s.start_time)} ({s.duration_min} min){s.location ? ` · 📍 ${s.location}` : ""}
                         </p>
                       </div>
@@ -127,10 +127,10 @@ export default function GroupPage() {
         <div className="mt-4 space-y-2">
           {members.map((m) => (
             <div key={m.id} className="card flex items-center gap-3 p-3">
-              <Avatar src={m.avatar} name={m.name} size={44} />
+              <Avatar src={m.avatar} character={m.character_id} premium={m.premium} name={m.name} size={44} />
               <div className="flex-1">
                 <p className="font-extrabold">{m.name}{m.id === me.id && " (you)"}</p>
-                <p className="text-xs text-white/50">{m.id === group.owner_id ? "👑 Owner" : m.role === "admin" ? "⭐ Admin" : "Member"}</p>
+                <p className="text-xs text-fg/50">{m.id === group.owner_id ? "👑 Owner" : m.role === "admin" ? "⭐ Admin" : "Member"}</p>
               </div>
               {isAdmin && m.id !== me.id && m.id !== group.owner_id && (
                 <div className="flex gap-1">
@@ -169,7 +169,7 @@ export default function GroupPage() {
               return (
                 <div key={m.id} className="card p-3">
                   <div className="flex items-center gap-3">
-                    <Avatar src={m.avatar} name={m.name} size={40} />
+                    <Avatar src={m.avatar} character={m.character_id} premium={m.premium} name={m.name} size={40} />
                     <div className="min-w-0 flex-1">
                       <p className="font-extrabold">{m.name}</p>
                       <p className={`text-xs font-bold ${inactive ? "text-amber-400" : "text-emerald-400"}`}>
@@ -184,7 +184,7 @@ export default function GroupPage() {
                     <Mini label="km run" value={(s.run_m_30d / 1000).toFixed(1)} />
                     <Mini label="kcal" value={s.workout_kcal_30d + s.run_kcal_30d} />
                   </div>
-                  {s.top_exercises && <p className="mt-2 truncate text-xs text-white/60">💪 Favourites: {s.top_exercises}</p>}
+                  {s.top_exercises && <p className="mt-2 truncate text-xs text-fg/60">💪 Favourites: {s.top_exercises}</p>}
                 </div>
               );
             })}
@@ -192,7 +192,7 @@ export default function GroupPage() {
 
           <h2 className="section-title">Recent activity</h2>
           {data.activity.length === 0 && <Empty emoji="📈" text="No workouts or runs from members yet." />}
-          <div className="card divide-y divide-white/5 p-0">
+          <div className="card divide-y divide-fg/5 p-0">
             {data.activity.map((a, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                 <span className="text-lg">{a.kind === "run" ? "🏃" : "🏋️"}</span>
@@ -201,7 +201,7 @@ export default function GroupPage() {
                   {a.kind === "workout" && a.sets && a.reps ? ` ${a.sets}×${a.reps}` : ""}
                   {a.weight_kg ? ` @ ${a.weight_kg}kg` : ""}
                 </p>
-                <span className="shrink-0 text-xs text-white/40">{prettyDay(a.day, { day: "numeric", month: "short" })}</span>
+                <span className="shrink-0 text-xs text-fg/40">{prettyDay(a.day, { day: "numeric", month: "short" })}</span>
               </div>
             ))}
           </div>
@@ -217,8 +217,8 @@ function addDaysStr(n: number) {
   return toDay(d);
 }
 function Total({ label, value }: { label: string; value: React.ReactNode }) {
-  return <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{value}</p><p className="text-[10px] font-bold uppercase text-white/50">{label}</p></div>;
+  return <div className="card p-3"><p className="text-xl font-display font-normal tracking-wide">{value}</p><p className="text-[10px] font-bold uppercase text-fg/50">{label}</p></div>;
 }
 function Mini({ label, value }: { label: string; value: React.ReactNode }) {
-  return <div className="rounded-xl bg-white/5 py-1.5"><p className="font-display font-normal tracking-wide">{value}</p><p className="text-[9px] font-bold uppercase text-white/50">{label}</p></div>;
+  return <div className="rounded-xl bg-fg/5 py-1.5"><p className="font-display font-normal tracking-wide">{value}</p><p className="text-[9px] font-bold uppercase text-fg/50">{label}</p></div>;
 }

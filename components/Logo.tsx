@@ -48,18 +48,29 @@ export function FlexArm({ size = 40, mirror = false, className = "" }: { size?: 
  * PEAKME wordmark that flexes: the name is held up by two muscular arms.
  * `size` is the text height in px; the arms scale with it.
  */
-export function Logo({ size = 26, arms = true, className = "", animate = false }: { size?: number; arms?: boolean; className?: string; animate?: boolean }) {
+export function Logo({ size = 26, arms = true, className = "", animate = false, intro = false }: { size?: number; arms?: boolean; className?: string; animate?: boolean; intro?: boolean }) {
+  // intro: arms slam in, the name punches in, everything shakes, then the arms keep flexing
+  const leftAnim = intro
+    ? "slam-left .7s cubic-bezier(.2,1.2,.4,1) both, flex 1.6s ease-in-out 1.1s infinite"
+    : animate ? "flex 1.6s ease-in-out infinite" : undefined;
+  const rightAnim = intro
+    ? "slam-right .7s cubic-bezier(.2,1.2,.4,1) .1s both, flex 1.6s ease-in-out 1.9s infinite"
+    : animate ? "flex 1.6s ease-in-out .8s infinite" : undefined;
   const arm = Math.round(size * 1.45);
   const shadow = Math.max(2, Math.round(size / 20));
   return (
-    <div className={`inline-flex items-end ${className}`} aria-label="PeakMe">
+    <div
+      className={`inline-flex items-end ${className}`}
+      aria-label="PeakMe"
+      style={intro ? { animation: "shake .4s ease-in-out .75s" } : undefined}
+    >
       {arms && (
-        <span className={animate ? "inline-block origin-bottom-right animate-[flex_1.6s_ease-in-out_infinite]" : ""}>
+        <span className="inline-block origin-bottom-right" style={{ animation: leftAnim }}>
           <FlexArm size={arm} mirror />
         </span>
       )}
       <span
-        className="font-display italic leading-none text-white"
+        className="font-display italic leading-none text-fg"
         style={{
           fontSize: size,
           paddingBottom: size * 0.12,
@@ -67,6 +78,8 @@ export function Logo({ size = 26, arms = true, className = "", animate = false }
           marginRight: arms ? size * 0.1 : 0,
           letterSpacing: size * 0.01,
           transform: "skewX(-6deg)",
+          display: "inline-block",
+          animation: intro ? "zoom-punch .7s cubic-bezier(.2,1,.3,1) .35s both" : undefined,
           textShadow: `${shadow}px ${shadow}px 0 #b8260a`,
         }}
       >
@@ -76,7 +89,7 @@ export function Logo({ size = 26, arms = true, className = "", animate = false }
         </span>
       </span>
       {arms && (
-        <span className={animate ? "inline-block origin-bottom-left animate-[flex_1.6s_ease-in-out_infinite_.8s]" : ""}>
+        <span className="inline-block origin-bottom-left" style={{ animation: rightAnim }}>
           <FlexArm size={arm} />
         </span>
       )}

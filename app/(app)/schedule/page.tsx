@@ -100,7 +100,7 @@ export default function SchedulePage() {
           <p className="font-display font-normal tracking-wide">{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
           <button className="btn-ghost p-2" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronIcon /></button>
         </div>
-        <div className="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-white/40">
+        <div className="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-fg/40">
           {WEEKDAYS.map((w) => <div key={w} className="pb-1">{w}</div>)}
         </div>
         <div className="grid grid-cols-7 gap-1">
@@ -112,7 +112,7 @@ export default function SchedulePage() {
                 key={c.day}
                 onClick={() => setSelected(c.day)}
                 className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-bold transition ${
-                  isSel ? "bg-peak-500 text-white" : c.day === today ? "bg-peak-500/20 text-peak-300" : c.inMonth ? "hover:bg-white/5" : "text-white/25"
+                  isSel ? "bg-peak-500 text-white" : c.day === today ? "bg-peak-500/20 text-peak-300" : c.inMonth ? "hover:bg-fg/5" : "text-fg/25"
                 }`}
               >
                 {c.date}
@@ -144,12 +144,12 @@ export default function SchedulePage() {
             </button>
             <button className="min-w-0 flex-1 text-left" onClick={() => openEdit(s)}>
               <p className={`truncate font-extrabold ${s.done ? "line-through" : ""}`}>{s.title}</p>
-              <p className="truncate text-xs text-white/60">
+              <p className="truncate text-xs text-fg/60">
                 {prettyTime(s.start_time)} · {s.duration_min} min{s.location ? ` · 📍 ${s.location}` : ""}
               </p>
               {s.group_name && <p className="mt-0.5 text-xs font-bold text-volt">👥 Shared with {s.group_name}</p>}
             </button>
-            <button aria-label="Delete" className="text-white/30 hover:text-red-500" onClick={() => remove(s)}><TrashIcon /></button>
+            <button aria-label="Delete" className="text-fg/30 hover:text-red-500" onClick={() => remove(s)}><TrashIcon /></button>
           </div>
         ))}
       </div>
@@ -198,7 +198,7 @@ export default function SchedulePage() {
               <option value="">Just me (private)</option>
               {groups.map((g) => <option key={g.id} value={g.id}>👥 {g.name}</option>)}
             </select>
-            {form.group_id && <p className="mt-1 text-xs text-white/50">Members of this group will see when you plan to train.</p>}
+            {form.group_id && <p className="mt-1 text-xs text-fg/50">Members of this group will see when you plan to train.</p>}
           </div>
           <input className="input" placeholder="Notes (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
           <ErrorNote error={error} />
