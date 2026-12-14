@@ -64,8 +64,8 @@ export default function TrackPage() {
       <div className="flex items-center justify-between">
         <button className="btn-ghost p-2" aria-label="Previous day" onClick={() => setDay(addDays(day, -1))}><ChevronIcon dir="left" /></button>
         <div className="text-center">
-          <p className="text-lg font-black">{isToday ? "Today" : prettyDay(day, { weekday: "long" })}</p>
-          <p className="text-xs font-bold text-ink-900/50">{prettyDay(day, { day: "numeric", month: "long", year: "numeric" })}</p>
+          <p className="text-lg font-display font-normal tracking-wide">{isToday ? "Today" : prettyDay(day, { weekday: "long" })}</p>
+          <p className="text-xs font-bold text-white/50">{prettyDay(day, { day: "numeric", month: "long", year: "numeric" })}</p>
         </div>
         <button className="btn-ghost p-2" aria-label="Next day" disabled={isToday} onClick={() => setDay(addDays(day, 1))}><ChevronIcon /></button>
       </div>
@@ -76,20 +76,20 @@ export default function TrackPage() {
       <div className="card">
         <div className="flex items-center justify-around">
           <Ring value={t.consumed} max={goal} size={100} stroke={10}>
-            <span className="text-xl font-black">{t.consumed}</span>
-            <span className="text-[10px] font-bold uppercase text-ink-900/50">eaten</span>
+            <span className="text-xl font-display font-normal tracking-wide">{t.consumed}</span>
+            <span className="text-[10px] font-bold uppercase text-white/50">eaten</span>
           </Ring>
           <Ring value={t.burned} max={Math.max(500, t.burned)} size={100} stroke={10} color="#22c55e">
-            <span className="text-xl font-black">{t.burned}</span>
-            <span className="text-[10px] font-bold uppercase text-ink-900/50">burned</span>
+            <span className="text-xl font-display font-normal tracking-wide">{t.burned}</span>
+            <span className="text-[10px] font-bold uppercase text-white/50">burned</span>
           </Ring>
           <div className="text-center">
-            <p className="text-xs font-bold uppercase text-ink-900/50">Left</p>
-            <p className="text-2xl font-black text-peak-600">{Math.max(0, goal - t.consumed + t.burned)}</p>
-            <p className="text-[10px] font-bold text-ink-900/40">goal {goal}</p>
+            <p className="text-xs font-bold uppercase text-white/50">Left</p>
+            <p className="text-2xl font-display font-normal tracking-wide text-peak-400">{Math.max(0, goal - t.consumed + t.burned)}</p>
+            <p className="text-[10px] font-bold text-white/40">goal {goal}</p>
           </div>
         </div>
-        <p className="mt-3 text-center text-xs text-ink-900/50">Burned = workouts + runs logged this day</p>
+        <p className="mt-3 text-center text-xs text-white/50">Burned = workouts + runs logged this day</p>
       </div>
 
       {MEALS.map((meal) => {
@@ -98,14 +98,14 @@ export default function TrackPage() {
           <div key={meal} className="card mt-3">
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold capitalize">{MEAL_EMOJI[meal]} {meal}</h3>
-              <button className="text-sm font-bold text-peak-600" onClick={() => { setFood({ name: "", calories: "", meal }); setFoodOpen(true); }}>+ Add</button>
+              <button className="text-sm font-bold text-peak-400" onClick={() => { setFood({ name: "", calories: "", meal }); setFoodOpen(true); }}>+ Add</button>
             </div>
             {items.map((f) => (
-              <div key={f.id} className="mt-2 flex items-center justify-between rounded-xl bg-ink-900/5 px-3 py-2 text-sm">
+              <div key={f.id} className="mt-2 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-sm">
                 <span className="font-semibold">{f.name}</span>
                 <span className="flex items-center gap-3">
                   <b>{f.calories} kcal</b>
-                  <button aria-label="Delete" className="text-ink-900/40 hover:text-red-500" onClick={() => run(() => api(`/api/food?id=${f.id}`, { method: "DELETE" }))}><TrashIcon /></button>
+                  <button aria-label="Delete" className="text-white/40 hover:text-red-500" onClick={() => run(() => api(`/api/food?id=${f.id}`, { method: "DELETE" }))}><TrashIcon /></button>
                 </span>
               </div>
             ))}
@@ -117,8 +117,8 @@ export default function TrackPage() {
       <h2 className="section-title">💧 Water intake</h2>
       <div className="card">
         <div className="flex items-end justify-between">
-          <p className="text-3xl font-black text-sky-500">{t.waterMl}<span className="text-base text-ink-900/50"> / {waterGoal} ml</span></p>
-          <p className="text-sm font-bold text-ink-900/60">{Math.round((t.waterMl / waterGoal) * 100)}%</p>
+          <p className="text-3xl font-display font-normal tracking-wide text-sky-400">{t.waterMl}<span className="text-base text-white/50"> / {waterGoal} ml</span></p>
+          <p className="text-sm font-bold text-white/60">{Math.round((t.waterMl / waterGoal) * 100)}%</p>
         </div>
         <div className="mt-2"><Bar value={t.waterMl} max={waterGoal} color="bg-sky-400" /></div>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -137,7 +137,7 @@ export default function TrackPage() {
         </form>
         {!!data?.water.length && (
           <button
-            className="mt-2 text-sm font-bold text-ink-900/50"
+            className="mt-2 text-sm font-bold text-white/50"
             onClick={() => run(() => api(`/api/water?id=${data.water[data.water.length - 1].id}`, { method: "DELETE" }))}
           >
             Undo last ({data.water[data.water.length - 1].amount_ml} ml)
@@ -155,15 +155,15 @@ export default function TrackPage() {
                 <button
                   aria-label={s.taken ? `Mark ${s.name} not taken` : `Mark ${s.name} taken`}
                   onClick={() => run(() => api("/api/supplements/toggle", { body: { supplement_id: s.id, day, taken: !s.taken } }))}
-                  className={`flex h-8 w-8 items-center justify-center rounded-xl border-2 text-white transition ${s.taken ? "border-peak-500 bg-peak-500" : "border-ink-900/15"}`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-xl border-2 text-white transition ${s.taken ? "border-peak-500 bg-peak-500" : "border-white/15"}`}
                 >
                   {s.taken && "✓"}
                 </button>
                 <div className="flex-1">
-                  <p className={`font-bold ${s.taken ? "text-ink-900/40 line-through" : ""}`}>{s.name}</p>
-                  {s.dose && <p className="text-xs text-ink-900/50">{s.dose}</p>}
+                  <p className={`font-bold ${s.taken ? "text-white/40 line-through" : ""}`}>{s.name}</p>
+                  {s.dose && <p className="text-xs text-white/50">{s.dose}</p>}
                 </div>
-                <button aria-label="Remove supplement" className="text-ink-900/30 hover:text-red-500" onClick={() => { if (confirm(`Remove ${s.name}?`)) run(() => api(`/api/supplements?id=${s.id}`, { method: "DELETE" })); }}><TrashIcon /></button>
+                <button aria-label="Remove supplement" className="text-white/30 hover:text-red-500" onClick={() => { if (confirm(`Remove ${s.name}?`)) run(() => api(`/api/supplements?id=${s.id}`, { method: "DELETE" })); }}><TrashIcon /></button>
               </li>
             ))}
           </ul>

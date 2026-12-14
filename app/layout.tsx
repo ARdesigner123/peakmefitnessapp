@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { Anton, Barlow } from "next/font/google";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800", "900"] });
+const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"], style: ["normal", "italic"], variable: "--font-barlow" });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
 
 export const metadata: Metadata = {
-  title: "Peak Me - Your fitness buddy",
+  title: "PeakMe - Train hard. Track everything.",
   description: "Track workouts, runs, calories, water and supplements, plan gym sessions and train together with your group.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f95316",
+  themeColor: "#09090c",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -20,8 +21,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${nunito.className} antialiased`}>{children}</body>
+    <html lang="en" className={`${barlow.variable} ${anton.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

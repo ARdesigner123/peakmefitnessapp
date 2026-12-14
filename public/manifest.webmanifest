@@ -1,10 +1,10 @@
 {
   "name": "Peak Me",
   "short_name": "Peak Me",
-  "description": "Your cute fitness buddy",
+  "description": "Train hard. Track everything.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f4ff",
-  "theme_color": "#f95316",
+  "background_color": "#09090c",
+  "theme_color": "#09090c",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

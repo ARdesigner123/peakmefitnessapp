@@ -93,24 +93,24 @@ export default function WorkoutsPage() {
   return (
     <div className="pb-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-black">Training log</h1>
+        <h1 className="font-heavy text-3xl">Training log</h1>
         <button className="btn-primary py-2" onClick={() => startLog()}><PlusIcon /> Log</button>
       </div>
 
       <div className="card mt-4">
-        <p className="text-xs font-bold uppercase text-ink-900/50">🔥 Calories burned · last 14 days</p>
+        <p className="text-xs font-bold uppercase text-white/50">🔥 Calories burned · last 14 days</p>
         <div className="mt-3 flex h-28 items-end gap-1">
           {chart.map((c) => (
-            <div key={c.day} className="group relative flex flex-1 flex-col items-center justify-end">
+            <div key={c.day} className="group relative flex h-full flex-1 flex-col items-center justify-end">
               <div
-                className={`w-full rounded-t-md ${c.day === toDay() ? "bg-peak-500" : "bg-peak-300"}`}
+                className={`w-full rounded-t-md ${c.day === toDay() ? "bg-gradient-to-t from-peak-600 to-volt" : "bg-gradient-to-t from-peak-700 to-peak-400"}`}
                 style={{ height: `${Math.max(3, (c.calories / max) * 100)}%` }}
                 title={`${prettyDay(c.day)}: ${c.calories} kcal`}
               />
             </div>
           ))}
         </div>
-        <div className="mt-1 flex justify-between text-[10px] font-bold text-ink-900/40">
+        <div className="mt-1 flex justify-between text-[10px] font-bold text-white/40">
           <span>{prettyDay(chart[0].day, { day: "numeric", month: "short" })}</span>
           <span>Today</span>
         </div>
@@ -119,7 +119,7 @@ export default function WorkoutsPage() {
       <h2 className="section-title">⚡ Quick log</h2>
       <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
         {["Bench Press", "Push Ups", "Shoulder Press", "Lat Pulldown", "Chest Press", "Weight Lifting (general)", "Squat", "Deadlift"].map((n) => (
-          <button key={n} onClick={() => startLog(n)} className="shrink-0 rounded-2xl bg-white px-3 py-2 text-sm font-bold shadow-sm">
+          <button key={n} onClick={() => startLog(n)} className="shrink-0 rounded-2xl bg-coal-800 px-3 py-2 text-sm font-bold shadow-sm">
             {findExercise(n)?.emoji} {n.replace(" (general)", "")}
           </button>
         ))}
@@ -130,9 +130,9 @@ export default function WorkoutsPage() {
           <h2 className="section-title">🏆 Personal bests</h2>
           <div className="grid grid-cols-2 gap-2">
             {data.bests.slice(0, 6).map((b) => (
-              <div key={b.exercise} className="rounded-2xl bg-ink-900 p-3 text-white">
+              <div key={b.exercise} className="rounded-2xl bg-coal-700 p-3 text-white">
                 <p className="truncate text-xs font-bold opacity-60">{b.exercise}</p>
-                <p className="text-lg font-black">
+                <p className="text-lg font-display font-normal tracking-wide">
                   {b.best_weight ? `${b.best_weight} kg` : b.best_reps ? `${b.best_reps} reps` : `${b.times}x`}
                 </p>
                 <p className="text-[10px] opacity-50">logged {b.times} time{b.times === 1 ? "" : "s"}</p>
@@ -149,14 +149,14 @@ export default function WorkoutsPage() {
           <div key={day} className="card">
             <div className="mb-2 flex justify-between text-sm">
               <b>{day === toDay() ? "Today" : prettyDay(day)}</b>
-              <span className="font-bold text-peak-600">{items.reduce((a, w) => a + w.calories, 0)} kcal</span>
+              <span className="font-bold text-peak-400">{items.reduce((a, w) => a + w.calories, 0)} kcal</span>
             </div>
             {items.map((w) => (
-              <div key={w.id} className="flex items-center gap-3 border-t border-ink-900/5 py-2">
+              <div key={w.id} className="flex items-center gap-3 border-t border-white/5 py-2">
                 <span className="text-2xl">{findExercise(w.exercise)?.emoji ?? "💪"}</span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{w.exercise}</p>
-                  <p className="text-xs text-ink-900/60">
+                  <p className="text-xs text-white/60">
                     {[
                       w.sets && w.reps ? `${w.sets} × ${w.reps}` : null,
                       w.weight_kg ? `${w.weight_kg} kg` : null,
@@ -165,7 +165,7 @@ export default function WorkoutsPage() {
                     ].filter(Boolean).join(" · ")}
                   </p>
                 </div>
-                <button aria-label="Delete workout" className="text-ink-900/30 hover:text-red-500" onClick={() => remove(w.id)}><TrashIcon /></button>
+                <button aria-label="Delete workout" className="text-white/30 hover:text-red-500" onClick={() => remove(w.id)}><TrashIcon /></button>
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ export default function WorkoutsPage() {
                 type="button"
                 key={e.name}
                 onClick={() => setForm({ ...form, exercise: e.name, duration_min: ["Cardio", "Flexibility"].includes(e.category) ? form.duration_min || "30" : form.duration_min })}
-                className={`rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition ${form.exercise === e.name ? "border-peak-500 bg-peak-50" : "border-ink-900/10"}`}
+                className={`rounded-2xl border-2 px-3 py-2 text-left text-sm font-bold transition ${form.exercise === e.name ? "border-peak-500 bg-peak-500/10" : "border-white/10"}`}
               >
                 {e.emoji} {e.name}
               </button>
@@ -193,7 +193,7 @@ export default function WorkoutsPage() {
             <button
               type="button"
               onClick={() => setForm({ ...form, exercise: "__custom" })}
-              className={`rounded-2xl border-2 border-dashed px-3 py-2 text-left text-sm font-bold ${form.exercise === "__custom" ? "border-peak-500 bg-peak-50" : "border-ink-900/15"}`}
+              className={`rounded-2xl border-2 border-dashed px-3 py-2 text-left text-sm font-bold ${form.exercise === "__custom" ? "border-peak-500 bg-peak-500/10" : "border-white/15"}`}
             >
               ✏️ Other...
             </button>
@@ -218,7 +218,7 @@ export default function WorkoutsPage() {
           </div>
           <input className="input" placeholder="Notes (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
           {estimate && (
-            <p className="rounded-2xl bg-peak-50 px-4 py-3 text-sm font-bold text-peak-700">
+            <p className="rounded-2xl bg-peak-500/10 px-4 py-3 text-sm font-bold text-peak-300">
               🔥 About {estimate.calories} kcal ({estimate.minutes} min{user.weight_kg ? "" : ", add your weight in Profile for accuracy"})
             </p>
           )}

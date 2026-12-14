@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (!user) {
     return (
       <div className="flex min-h-dvh items-center justify-center">
-        <div className="animate-bounce"><Logo /></div>
+        <Logo size={40} animate />
       </div>
     );
   }
@@ -71,24 +71,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <UserContext.Provider value={{ user, setUser, refresh }}>
       <div className="mx-auto min-h-dvh max-w-md pb-28">
-        <header className="sticky top-0 z-20 flex items-center justify-between bg-[#f6f4ff]/90 px-5 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
-          <Link href="/"><Logo /></Link>
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/5 bg-coal-950/80 px-5 pb-2 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
+          <Link href="/"><Logo size={24} /></Link>
           <Link href="/profile" aria-label="Profile" className="transition active:scale-95">
-            <Avatar src={user.avatar} name={user.name} size={42} className="ring-peak-200" />
+            <Avatar src={user.avatar} name={user.name} size={42} className="ring-2 ring-peak-500 ring-offset-2 ring-offset-coal-950" />
           </Link>
         </header>
         <main className="px-5">{children}</main>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
-        <div className="grid grid-cols-6 rounded-3xl bg-ink-900 p-1.5 shadow-2xl shadow-ink-900/40">
+        <div className="grid grid-cols-6 rounded-3xl border border-white/10 bg-coal-900/95 p-1.5 shadow-2xl shadow-black/80 backdrop-blur">
           {NAV.map(({ href, label, Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] font-bold transition ${
-                  active ? "bg-peak-500 text-white" : "text-white/60 hover:text-white"
+                className={`flex flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] font-bold uppercase tracking-wider transition ${
+                  active ? "bg-gradient-to-b from-peak-400 to-peak-600 text-white shadow-lg shadow-peak-600/40" : "text-white/50 hover:text-white"
                 }`}
               >
                 <Icon className="h-5 w-5" />

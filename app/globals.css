@@ -1,61 +1,84 @@
 @import "tailwindcss";
 
 @theme {
+  /* Fire: primary brand */
   --color-peak-50: #fff4ed;
   --color-peak-100: #ffe6d5;
   --color-peak-200: #fecaaa;
-  --color-peak-300: #fda574;
-  --color-peak-400: #fb753c;
-  --color-peak-500: #f95316;
-  --color-peak-600: #ea380c;
-  --color-peak-700: #c2270c;
-  --color-ink-900: #1b1640;
-  --color-ink-800: #2a2360;
-  --color-ink-700: #3d3485;
-  --color-mint-400: #34d399;
+  --color-peak-300: #ffa36b;
+  --color-peak-400: #ff7a33;
+  --color-peak-500: #ff5a1f;
+  --color-peak-600: #e83a0c;
+  --color-peak-700: #b8260a;
+  /* Iron: dark gym surfaces */
+  --color-coal-950: #09090c;
+  --color-coal-900: #101015;
+  --color-coal-800: #17181f;
+  --color-coal-700: #20222b;
+  --color-coal-600: #2b2e3a;
+  /* Volt: high-energy accent */
+  --color-volt: #d7ff3c;
   --color-sky-400: #38bdf8;
-  --font-sans: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
 }
 
+html {
+  color-scheme: dark;
+}
 html,
 body {
-  background: #f6f4ff;
-  color: var(--color-ink-900);
+  background: var(--color-coal-950);
+  color: #fff;
   -webkit-tap-highlight-color: transparent;
+}
+body {
+  /* subtle fiery glow + diagonal "gym floor" texture */
+  background-image:
+    radial-gradient(60rem 30rem at 110% -10%, rgba(255, 90, 31, 0.16), transparent 60%),
+    radial-gradient(40rem 25rem at -20% 110%, rgba(215, 255, 60, 0.06), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 14px);
+  background-attachment: fixed;
 }
 
 @utility card {
-  @apply rounded-3xl bg-white p-4 shadow-[0_6px_24px_-12px_rgba(27,22,64,0.25)];
+  @apply rounded-3xl border border-white/[0.06] bg-coal-800 p-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)];
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-bold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-bold uppercase tracking-wide transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
 }
 @utility btn-primary {
-  @apply btn bg-peak-500 text-white shadow-lg shadow-peak-500/30 hover:bg-peak-600;
+  @apply btn bg-gradient-to-r from-peak-500 to-peak-600 text-white shadow-lg shadow-peak-600/40 hover:brightness-110;
 }
 @utility btn-dark {
-  @apply btn bg-ink-900 text-white hover:bg-ink-800;
+  @apply btn bg-coal-600 text-white hover:bg-coal-700;
 }
 @utility btn-ghost {
-  @apply btn bg-ink-900/5 text-ink-900 hover:bg-ink-900/10;
+  @apply btn bg-white/[0.07] text-white hover:bg-white/[0.12];
 }
 @utility input {
-  @apply w-full rounded-2xl border-2 border-ink-900/10 bg-white px-4 py-3 outline-none transition focus:border-peak-400;
+  @apply w-full rounded-2xl border-2 border-white/10 bg-coal-900 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-peak-500;
 }
 @utility label {
-  @apply mb-1 block text-xs font-bold uppercase tracking-wide text-ink-900/50;
+  @apply mb-1 block text-xs font-bold uppercase tracking-widest text-white/50;
 }
 @utility chip {
-  @apply rounded-full border-2 border-ink-900/10 px-3 py-1.5 text-sm font-semibold transition;
+  @apply rounded-full border-2 border-white/10 px-3 py-1.5 text-sm font-semibold text-white/85 transition hover:border-white/25;
 }
 @utility chip-on {
   @apply border-peak-500 bg-peak-500 text-white;
 }
+@utility font-heavy {
+  @apply font-display font-normal uppercase italic tracking-wide;
+}
 @utility section-title {
-  @apply mb-2 mt-6 text-lg font-extrabold;
+  @apply mb-3 mt-7 flex items-center gap-2 font-display text-xl font-normal uppercase italic tracking-wide before:inline-block before:h-5 before:w-1.5 before:-skew-x-12 before:rounded-sm before:bg-peak-500 before:content-[''];
+}
+@utility stripes {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 18px);
 }
 
-/* Leaflet map container */
+/* Leaflet map container: dark "night run" map */
 .run-map {
   height: 100%;
   width: 100%;
@@ -63,9 +86,24 @@ body {
 }
 .leaflet-container {
   font-family: inherit;
+  background: #1a1b22;
+}
+.run-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+}
+.leaflet-control-attribution {
+  background: rgba(9, 9, 12, 0.7) !important;
+  color: #aaa !important;
+}
+.leaflet-control-attribution a {
+  color: #ff7a33 !important;
 }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes flex {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-6deg) scale(1.06); }
 }

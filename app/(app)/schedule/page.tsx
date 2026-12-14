@@ -90,17 +90,17 @@ export default function SchedulePage() {
   return (
     <div className="pb-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-black">Workout planner</h1>
+        <h1 className="font-heavy text-3xl">Workout planner</h1>
         <button className="btn-primary py-2" onClick={openNew}><PlusIcon /> Plan</button>
       </div>
 
       <div className="card mt-4">
         <div className="mb-3 flex items-center justify-between">
           <button className="btn-ghost p-2" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><ChevronIcon dir="left" /></button>
-          <p className="font-black">{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
+          <p className="font-display font-normal tracking-wide">{month.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
           <button className="btn-ghost p-2" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><ChevronIcon /></button>
         </div>
-        <div className="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-ink-900/40">
+        <div className="grid grid-cols-7 text-center text-[10px] font-bold uppercase text-white/40">
           {WEEKDAYS.map((w) => <div key={w} className="pb-1">{w}</div>)}
         </div>
         <div className="grid grid-cols-7 gap-1">
@@ -112,14 +112,14 @@ export default function SchedulePage() {
                 key={c.day}
                 onClick={() => setSelected(c.day)}
                 className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm font-bold transition ${
-                  isSel ? "bg-peak-500 text-white" : c.day === today ? "bg-peak-100 text-peak-700" : c.inMonth ? "hover:bg-ink-900/5" : "text-ink-900/25"
+                  isSel ? "bg-peak-500 text-white" : c.day === today ? "bg-peak-500/20 text-peak-300" : c.inMonth ? "hover:bg-white/5" : "text-white/25"
                 }`}
               >
                 {c.date}
                 {sessions.length > 0 && (
                   <span className="absolute bottom-1 flex gap-0.5">
                     {sessions.slice(0, 3).map((s) => (
-                      <span key={s.id} className={`h-1.5 w-1.5 rounded-full ${isSel ? "bg-white" : s.done ? "bg-emerald-500" : "bg-peak-500"}`} />
+                      <span key={s.id} className={`h-1.5 w-1.5 rounded-full ${isSel ? "bg-coal-800" : s.done ? "bg-emerald-500" : "bg-peak-500"}`} />
                     ))}
                   </span>
                 )}
@@ -127,7 +127,7 @@ export default function SchedulePage() {
             );
           })}
         </div>
-        <button className="mt-2 w-full text-center text-xs font-bold text-peak-600" onClick={() => { setSelected(today); const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Jump to today</button>
+        <button className="mt-2 w-full text-center text-xs font-bold text-peak-400" onClick={() => { setSelected(today); const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Jump to today</button>
       </div>
 
       <h2 className="section-title">{selected === today ? "Today" : prettyDay(selected, { weekday: "long", day: "numeric", month: "long" })}</h2>
@@ -138,18 +138,18 @@ export default function SchedulePage() {
             <button
               aria-label={s.done ? "Mark not done" : "Mark done"}
               onClick={() => toggleDone(s)}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-xl ${s.done ? "bg-emerald-500 text-white" : "bg-peak-50"}`}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-xl ${s.done ? "bg-emerald-500 text-white" : "bg-peak-500/10"}`}
             >
               {s.done ? "✓" : ACTIVITY_EMOJI[s.activity ?? "Other"] ?? "⭐"}
             </button>
             <button className="min-w-0 flex-1 text-left" onClick={() => openEdit(s)}>
               <p className={`truncate font-extrabold ${s.done ? "line-through" : ""}`}>{s.title}</p>
-              <p className="truncate text-xs text-ink-900/60">
+              <p className="truncate text-xs text-white/60">
                 {prettyTime(s.start_time)} · {s.duration_min} min{s.location ? ` · 📍 ${s.location}` : ""}
               </p>
-              {s.group_name && <p className="mt-0.5 text-xs font-bold text-fuchsia-600">👥 Shared with {s.group_name}</p>}
+              {s.group_name && <p className="mt-0.5 text-xs font-bold text-volt">👥 Shared with {s.group_name}</p>}
             </button>
-            <button aria-label="Delete" className="text-ink-900/30 hover:text-red-500" onClick={() => remove(s)}><TrashIcon /></button>
+            <button aria-label="Delete" className="text-white/30 hover:text-red-500" onClick={() => remove(s)}><TrashIcon /></button>
           </div>
         ))}
       </div>
@@ -198,7 +198,7 @@ export default function SchedulePage() {
               <option value="">Just me (private)</option>
               {groups.map((g) => <option key={g.id} value={g.id}>👥 {g.name}</option>)}
             </select>
-            {form.group_id && <p className="mt-1 text-xs text-ink-900/50">Members of this group will see when you plan to train.</p>}
+            {form.group_id && <p className="mt-1 text-xs text-white/50">Members of this group will see when you plan to train.</p>}
           </div>
           <input className="input" placeholder="Notes (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
           <ErrorNote error={error} />

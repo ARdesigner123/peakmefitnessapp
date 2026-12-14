@@ -79,24 +79,24 @@ export default function ProfilePage() {
           <Avatar src={user.avatar} name={user.name} size={128} className="shadow-xl ring-4" />
           <button
             onClick={() => fileRef.current?.click()}
-            className="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-peak-500 text-lg text-white shadow-lg ring-4 ring-[#f6f4ff]"
+            className="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-peak-500 text-lg text-white shadow-lg ring-4 ring-coal-950"
             aria-label="Upload photo"
           >
             📷
           </button>
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPhoto} />
         </div>
-        <h1 className="mt-3 text-2xl font-black">{user.name}</h1>
-        <p className="text-sm text-ink-900/50">{user.email}</p>
-        {user.avatar && <button className="mt-1 text-xs font-bold text-ink-900/50 underline" onClick={() => patch({ avatar: null })}>Use the cute default avatar</button>}
+        <h1 className="mt-3 font-heavy text-3xl">{user.name}</h1>
+        <p className="text-sm text-white/50">{user.email}</p>
+        {user.avatar && <button className="mt-1 text-xs font-bold text-white/50 underline" onClick={() => patch({ avatar: null })}>Use the cute default avatar</button>}
       </div>
 
       {/* BMI */}
       <div className="card mt-5">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs font-bold uppercase text-ink-900/50">BMI Index</p>
-            <p className="text-4xl font-black" style={{ color: cat.color }}>{b ?? "--"}</p>
+            <p className="text-xs font-bold uppercase text-white/50">BMI Index</p>
+            <p className="text-4xl font-display font-normal tracking-wide" style={{ color: cat.color }}>{b ?? "--"}</p>
           </div>
           <span className="rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: cat.color }}>{cat.label}</span>
         </div>
@@ -107,14 +107,14 @@ export default function ProfilePage() {
             <div className="bg-amber-500" style={{ width: "20%" }} />
             <div className="flex-1 bg-red-500" />
           </div>
-          {pct !== null && <div className="absolute -top-1 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-ink-900 shadow" style={{ left: `${pct}%` }} />}
-          <div className="mt-1 flex justify-between text-[10px] font-bold text-ink-900/40"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+          {pct !== null && <div className="absolute -top-1 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-coal-700 shadow" style={{ left: `${pct}%` }} />}
+          <div className="mt-1 flex justify-between text-[10px] font-bold text-white/40"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
         </div>
-        <p className="mt-2 text-sm text-ink-900/60">{cat.tip}</p>
+        <p className="mt-2 text-sm text-white/60">{cat.tip}</p>
         {need && (
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-2xl bg-peak-50 p-3"><p className="text-[10px] font-bold uppercase text-peak-700">At rest (BMR)</p><p className="text-xl font-black">{need.bmr} <span className="text-xs">kcal</span></p></div>
-            <div className="rounded-2xl bg-peak-50 p-3"><p className="text-[10px] font-bold uppercase text-peak-700">Daily need</p><p className="text-xl font-black">{need.tdee} <span className="text-xs">kcal</span></p></div>
+            <div className="rounded-2xl bg-peak-500/10 p-3"><p className="text-[10px] font-bold uppercase text-peak-300">At rest (BMR)</p><p className="text-xl font-display font-normal tracking-wide">{need.bmr} <span className="text-xs">kcal</span></p></div>
+            <div className="rounded-2xl bg-peak-500/10 p-3"><p className="text-[10px] font-bold uppercase text-peak-300">Daily need</p><p className="text-xl font-display font-normal tracking-wide">{need.tdee} <span className="text-xs">kcal</span></p></div>
           </div>
         )}
       </div>
@@ -154,7 +154,7 @@ export default function ProfilePage() {
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Link href="/welcome?tour=1" className="btn-ghost">🎓 Replay tour</Link>
-        <button className="btn bg-red-50 text-red-600" onClick={logout}>Log out</button>
+        <button className="btn bg-red-500/10 text-red-400" onClick={logout}>Log out</button>
       </div>
     </div>
   );

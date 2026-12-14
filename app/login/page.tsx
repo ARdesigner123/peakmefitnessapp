@@ -29,18 +29,18 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-8 pt-[max(env(safe-area-inset-top),1.5rem)]">
-      <Logo />
+      <Logo size={24} />
       <form className="flex flex-1 flex-col justify-center" onSubmit={submit}>
         <DefaultBuddy size={110} mood="wink" />
-        <h1 className="mt-6 text-3xl font-black">Welcome back! 💪</h1>
-        <p className="mt-2 text-ink-900/60">Log in to continue your streak.</p>
+        <h1 className="mt-6 font-heavy text-4xl">Back for more? 💪</h1>
+        <p className="mt-2 text-white/60">Log in and keep the streak alive.</p>
         <label className="label mt-6">Email</label>
         <input className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <label className="label mt-4">Password</label>
         <input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-600">{error}</p>}
+        {error && <p className="mt-3 rounded-xl bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-400">{error}</p>}
         <button className="btn-primary mt-6" disabled={busy}>{busy ? "Logging in..." : "Log in"}</button>
-        <Link href="/welcome" className="mt-4 text-center font-bold text-ink-900/60">New here? Create an account</Link>
+        <Link href="/welcome" className="mt-4 text-center font-bold text-white/60">New here? Create an account</Link>
       </form>
     </div>
   );
