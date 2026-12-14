@@ -1,0 +1,10 @@
+{
+  "name": "Peak Me",
+  "short_name": "Peak Me",
+  "description": "Your cute fitness buddy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ff",
+  "theme_color": "#f95316",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
